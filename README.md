@@ -17,4 +17,4 @@ Simple To-Do List application created with HTML, CSS and JavaScript.
 
 ## Author
 
-Amin Yassine
+ALAA
