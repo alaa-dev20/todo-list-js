@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>To-Do List</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,10 +11,10 @@
         <div class="todo">
             <h2>TO - DO - LIST</h2>
         </div>
-        <div class="todolist">
-            <input type="text" placeholder="saisir votre chose" id="list">
-            <button type="submit" onclick="ajouter()">ajouter</button>
-        </div>
+        <form class="todolist" onsubmit="ajouter(); return false;">
+            <input type="text" id="list" aria-label="Nouvelle tâche" placeholder="Saisir une tâche" required>
+            <button type="submit">Ajouter</button>
+        </form>
         <ul id="list-cont">
             
         </ul>
