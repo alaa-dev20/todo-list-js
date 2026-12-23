@@ -1,32 +1,83 @@
 const list = document.getElementById("list");
 const listcont = document.getElementById("list-cont");
+const storageKey = "todo-tasks";
 
-function ajouter(){
-    if(list.value === ""){
-        alert("You should write something");
+function renderTask(text, completed = false) {
+    const item = document.createElement("li");
+    item.textContent = text;
+    item.classList.toggle("checked", completed);
+
+    const remove = document.createElement("span");
+    remove.textContent = "\u00d7";
+    item.appendChild(remove);
+    listcont.appendChild(item);
+}
+
+function ajouter() {
+    const text = list.value.trim();
+    if (!text) {
+        list.focus();
+        return;
     }
-    else{
-        let li = document.createElement("li");
-        li.innerHTML = list.value;
-        listcont.appendChild(li);
-        let span = document.createElement("span");
-        span.innerHTML = "\u00d7";
-        li.appendChild(span);
-    }
+
+    renderTask(text);
+    saveTasks();
     list.value = "";
+    list.focus();
 }
-listcont.addEventListener("click", function(e){
-    if(e.target.tagName === "LI"){
-        e.target.classList.toggle("checked");
+
+listcont.addEventListener("click", (event) => {
+    if (event.target.tagName === "LI") {
+        event.target.classList.toggle("checked");
+    } else if (event.target.tagName === "SPAN") {
+        event.target.parentElement.remove();
+    } else {
+        return;
     }
-    else if(e.target.tagName === "SPAN"){
-        e.target.parentElement.remove();
+    saveTasks();
+});
+
+function saveTasks() {
+    const tasks = Array.from(listcont.children, (item) => ({
+        text: item.firstChild.textContent,
+        completed: item.classList.contains("checked"),
+    }));
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+}
+
+function restoreTasks() {
+    const saved = localStorage.getItem(storageKey);
+    if (saved !== null) {
+        try {
+            const tasks = JSON.parse(saved);
+            if (Array.isArray(tasks)) {
+                for (const task of tasks) {
+                    if (typeof task?.text === "string") {
+                        renderTask(task.text, task.completed === true);
+                    }
+                }
+            }
+        } catch (error) {
+            if (!(error instanceof SyntaxError)) throw error;
+        }
+        return;
     }
-}, false);
-function savedata(){
-    localStorage.setItem("data", listcont.innerHTML);
+
+    const legacy = localStorage.getItem("data");
+    if (!legacy) return;
+
+    // Read legacy markup in an inert template and restore only its text.
+    const template = document.createElement("template");
+    template.innerHTML = legacy;
+    for (const item of template.content.querySelectorAll("li")) {
+        if (item.lastElementChild?.tagName === "SPAN" && item.lastElementChild.textContent === "\u00d7") {
+            item.lastElementChild.remove();
+        }
+        if (item.textContent.trim()) {
+            renderTask(item.textContent, item.classList.contains("checked"));
+        }
+    }
+    saveTasks();
 }
-function showlist(){
-    listcont.innerHTML = localStorage.getItem("data");
-}
-showlist();
+
+restoreTasks();
