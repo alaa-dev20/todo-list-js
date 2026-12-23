@@ -1,20 +1,21 @@
-# To Do List App
+# To-Do List
 
-Simple To-Do List application created with HTML, CSS and JavaScript.
+Une application HTML, CSS et JavaScript pour organiser une liste de tâches.
 
-## Features
+## Lancer le projet
 
-- Add tasks
-- Delete tasks
-- Mark tasks as completed
-- Save tasks using localStorage
+```bash
+git clone https://github.com/alaa-dev20/todo-list-js.git
+cd todo-list-js
+```
 
-## Technologies Used
+Ouvrir `index.html` dans un navigateur. Aucun paquet à installer.
 
-- HTML5
-- CSS3
-- JavaScript
+## Utilisation
 
-## Author
+- Écrire une tâche, puis appuyer sur Entrée ou cliquer sur **Ajouter**.
+- Cliquer sur une tâche pour la marquer comme terminée.
+- Utiliser **×** pour la supprimer.
+- Les tâches et leur état sont sauvegardés dans le stockage local du navigateur.
 
-ALAA
+Projet d'[Alaa El Faresse](https://github.com/alaa-dev20).
