@@ -7,7 +7,9 @@ function renderTask(text, completed = false) {
     item.textContent = text;
     item.classList.toggle("checked", completed);
 
-    const remove = document.createElement("span");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.setAttribute("aria-label", "Supprimer la tâche : " + text);
     remove.textContent = "\u00d7";
     item.appendChild(remove);
     listcont.appendChild(item);
@@ -29,7 +31,7 @@ function ajouter() {
 listcont.addEventListener("click", (event) => {
     if (event.target.tagName === "LI") {
         event.target.classList.toggle("checked");
-    } else if (event.target.tagName === "SPAN") {
+    } else if (event.target.tagName === "BUTTON") {
         event.target.parentElement.remove();
     } else {
         return;
