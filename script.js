@@ -51,11 +51,25 @@ function saveTasks() {
         text: item.firstChild.textContent,
         completed: item.classList.contains("checked"),
     }));
-    localStorage.setItem(storageKey, JSON.stringify(tasks));
+    const warning = document.getElementById("storage-warning");
+    try {
+        localStorage.setItem(storageKey, JSON.stringify(tasks));
+        warning.hidden = true;
+    } catch {
+        warning.hidden = false;
+    }
 }
 
 function restoreTasks() {
-    const saved = localStorage.getItem(storageKey);
+    let saved;
+    let legacy;
+    try {
+        saved = localStorage.getItem(storageKey);
+        if (saved === null) legacy = localStorage.getItem("data");
+    } catch {
+        document.getElementById("storage-warning").hidden = false;
+        return;
+    }
     if (saved !== null) {
         try {
             const tasks = JSON.parse(saved);
@@ -72,7 +86,6 @@ function restoreTasks() {
         return;
     }
 
-    const legacy = localStorage.getItem("data");
     if (!legacy) return;
 
     // Read legacy markup in an inert template and restore only its text.
