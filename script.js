@@ -4,6 +4,7 @@ const storageKey = "todo-tasks";
 
 function renderTask(text, completed = false) {
     const item = document.createElement("li");
+    item.tabIndex = 0;
     item.textContent = text;
     item.classList.toggle("checked", completed);
 
@@ -37,6 +38,12 @@ listcont.addEventListener("click", (event) => {
         return;
     }
     saveTasks();
+});
+
+listcont.addEventListener("keydown", (event) => {
+    if (event.target.tagName !== "LI" || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    event.target.click();
 });
 
 function saveTasks() {
