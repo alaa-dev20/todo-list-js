@@ -188,3 +188,18 @@ body{
 .list-tools button:disabled { opacity: .58; }
 #task-instructions { color: #545166; font-size: .9rem; line-height: 1.4; }
 #storage-warning { margin-bottom: 10px; color: #922d22; }
+
+@media (prefers-color-scheme: dark) {
+    body { background: linear-gradient(135deg, #232647, #38224d); color: #f2eeff; }
+    .container, #edit-task { background: #211e31; color: #f2eeff; }
+    .todo h1 { color: #f2eeff; }
+    #list-cont li { background: #302b48; }
+    #list-cont li:hover, #list-cont li.checked { background: #3b3556; }
+    #list-cont li.checked, #list-cont li button, #empty-tasks, #task-instructions { color: #d4cde8; }
+    #storage-warning { color: #ffb5a3; }
+    .todolist input, #edit-title, .list-tools select, .list-tools button, .dialog-actions button {
+        color: #f2eeff;
+        background: #302b48;
+        border-color: #6c6485;
+    }
+}
