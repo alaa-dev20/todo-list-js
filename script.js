@@ -49,8 +49,13 @@ listcont.addEventListener("change", (event) => {
 
 listcont.addEventListener("click", (event) => {
     if (!event.target.matches("button")) return;
-    event.target.closest("li").remove();
+    const item = event.target.closest("li");
+    const adjacent = [...listcont.children].filter((row) => !row.hidden);
+    const index = adjacent.indexOf(item);
+    const next = adjacent[index + 1] ?? adjacent[index - 1];
+    item.remove();
     saveTasks();
+    (next?.querySelector('.task-label input') ?? list).focus();
 });
 
 function saveTasks() {
