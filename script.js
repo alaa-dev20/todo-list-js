@@ -1,5 +1,7 @@
 const list = document.getElementById("list");
 const listcont = document.getElementById("list-cont");
+const filter = document.getElementById("task-filter");
+filter.addEventListener("change", updateList);
 const storageKey = "todo-tasks";
 list.addEventListener("input", () => list.setCustomValidity(""));
 
@@ -36,6 +38,7 @@ document.getElementById("task-form").addEventListener("submit", (event) => {
     }
 
     renderTask(text);
+    if (filter.value === "done") filter.value = "pending";
     saveTasks();
     list.value = "";
     list.focus();
@@ -43,8 +46,10 @@ document.getElementById("task-form").addEventListener("submit", (event) => {
 
 listcont.addEventListener("change", (event) => {
     if (!event.target.matches('.task-label input[type="checkbox"]')) return;
-    event.target.closest("li").classList.toggle("checked", event.target.checked);
+    const item = event.target.closest("li");
+    item.classList.toggle("checked", event.target.checked);
     saveTasks();
+    if (item.hidden) filter.focus();
 });
 
 listcont.addEventListener("click", (event) => {
@@ -62,7 +67,13 @@ function updateList() {
     const rows = [...listcont.children];
     const pending = rows.filter((row) => !row.classList.contains("checked")).length;
     document.getElementById("task-count").textContent = `${pending} ${pending <= 1 ? "tâche à faire" : "tâches à faire"} sur ${rows.length}`;
-    document.getElementById("empty-tasks").hidden = listcont.children.length !== 0;
+    for (const row of rows) {
+        const done = row.classList.contains("checked");
+        row.hidden = filter.value === "pending" && done || filter.value === "done" && !done;
+    }
+    const empty = document.getElementById("empty-tasks");
+    empty.hidden = rows.some((row) => !row.hidden);
+    empty.textContent = rows.length ? "Aucune tâche pour ce filtre." : "Aucune tâche. Ajoutez la première ci-dessus.";
 }
 
 function saveTasks() {
