@@ -137,3 +137,8 @@ body{
     min-width: 0;
     overflow-wrap: anywhere;
 }
+
+#empty-tasks {
+    color: #545166;
+    padding: 12px 0;
+}

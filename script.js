@@ -58,7 +58,12 @@ listcont.addEventListener("click", (event) => {
     (next?.querySelector('.task-label input') ?? list).focus();
 });
 
+function updateList() {
+    document.getElementById("empty-tasks").hidden = listcont.children.length !== 0;
+}
+
 function saveTasks() {
+    updateList();
     const tasks = Array.from(listcont.children, (item) => ({
         text: item.querySelector(".task-title").textContent,
         completed: item.classList.contains("checked"),
@@ -115,3 +120,4 @@ function restoreTasks() {
 }
 
 restoreTasks();
+updateList();
