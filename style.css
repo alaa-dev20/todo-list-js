@@ -165,3 +165,26 @@ body{
 #edit-title { min-width: 0; padding: 9px; font-size: 1rem; }
 .dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
 .dialog-actions button { padding: 8px 10px; }
+
+.list-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.list-tools select,
+.list-tools button {
+    padding: 8px;
+    border: 1px solid #c7c5d3;
+    border-radius: 8px;
+    background: #fff;
+    color: #29243b;
+    max-width: 100%;
+}
+
+.list-tools button:enabled { cursor: pointer; }
+.list-tools button:disabled { opacity: .58; }
+#task-instructions { color: #545166; font-size: .9rem; line-height: 1.4; }
+#storage-warning { margin-bottom: 10px; color: #922d22; }
