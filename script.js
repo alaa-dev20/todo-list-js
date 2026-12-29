@@ -102,9 +102,19 @@ document.getElementById("edit-form").addEventListener("submit", (event) => {
     editDialog.close();
 });
 
+const clearCompleted = document.getElementById("clear-completed");
+clearCompleted.addEventListener("click", () => {
+    const done = listcont.querySelectorAll("li.checked");
+    if (!done.length || !window.confirm("Supprimer toutes les tâches terminées ?")) return;
+    done.forEach((row) => row.remove());
+    saveTasks();
+    filter.focus();
+});
+
 function updateList() {
     const rows = [...listcont.children];
     const pending = rows.filter((row) => !row.classList.contains("checked")).length;
+    clearCompleted.disabled = pending === rows.length;
     document.getElementById("task-count").textContent = `${pending} ${pending <= 1 ? "tâche à faire" : "tâches à faire"} sur ${rows.length}`;
     for (const row of rows) {
         const done = row.classList.contains("checked");
