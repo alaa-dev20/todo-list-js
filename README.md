@@ -14,8 +14,12 @@ Ouvrir `index.html` dans un navigateur. Aucun paquet à installer.
 ## Utilisation
 
 - Écrire une tâche, puis appuyer sur Entrée ou cliquer sur **Ajouter**.
-- Cliquer sur une tâche pour la marquer comme terminée.
-- Utiliser **×** pour la supprimer.
-- Les tâches et leur état sont sauvegardés dans le stockage local du navigateur.
+- Cocher une tâche, ou utiliser **Espace** avec sa case sélectionnée, pour la terminer.
+- Choisir un filtre pour voir toutes les tâches, celles à faire ou celles terminées.
+- Utiliser le crayon pour renommer une tâche ou **×** pour la supprimer.
+- Le bouton **Supprimer les terminées** demande une confirmation avant la suppression groupée.
+- Les tâches restent dans le navigateur. Si le stockage local est bloqué, la liste reste utilisable pendant la session et affiche un avertissement.
+
+La liste suit les préférences de contraste clair ou sombre et de mouvement réduit définies sur l’appareil.
 
 Projet d'[Alaa El Faresse](https://github.com/alaa-dev20).
