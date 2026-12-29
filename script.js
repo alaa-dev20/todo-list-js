@@ -16,7 +16,8 @@ function renderTask(text, completed = false) {
     listcont.appendChild(item);
 }
 
-function ajouter() {
+document.getElementById("task-form").addEventListener("submit", (event) => {
+    event.preventDefault();
     const text = list.value.trim();
     if (!text) {
         list.focus();
@@ -27,7 +28,7 @@ function ajouter() {
     saveTasks();
     list.value = "";
     list.focus();
-}
+});
 
 listcont.addEventListener("click", (event) => {
     if (event.target.tagName === "LI") {
