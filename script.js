@@ -1,6 +1,7 @@
 const list = document.getElementById("list");
 const listcont = document.getElementById("list-cont");
 const storageKey = "todo-tasks";
+list.addEventListener("input", () => list.setCustomValidity(""));
 
 function renderTask(text, completed = false) {
     const item = document.createElement("li");
@@ -20,7 +21,8 @@ document.getElementById("task-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const text = list.value.trim();
     if (!text) {
-        list.focus();
+        list.setCustomValidity("Saisissez au moins un caractère visible.");
+        list.reportValidity();
         return;
     }
 
