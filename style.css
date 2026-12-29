@@ -203,3 +203,8 @@ body{
         border-color: #6c6485;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .todolist input, .todolist button, #list-cont li, #list-cont li button { transition: none; }
+    .todolist button:hover { transform: none; }
+}
