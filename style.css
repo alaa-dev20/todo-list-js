@@ -208,3 +208,12 @@ body{
     .todolist input, .todolist button, #list-cont li, #list-cont li button { transition: none; }
     .todolist button:hover { transform: none; }
 }
+
+:where(button, input, select):focus-visible {
+    outline: 2px solid #4434b6;
+    outline-offset: 3px;
+}
+.todolist input:focus-visible { outline: 2px solid #4434b6; }
+@media (prefers-color-scheme: dark) {
+    :where(button, input, select):focus-visible, .todolist input:focus-visible { outline-color: #b9aaff; }
+}
