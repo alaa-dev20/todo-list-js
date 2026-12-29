@@ -29,6 +29,17 @@
             
         </ul>
     </main>
+    <dialog id="edit-task" aria-labelledby="edit-heading">
+        <form id="edit-form">
+            <h2 id="edit-heading">Modifier la tâche</h2>
+            <label for="edit-title">Nouveau titre</label>
+            <input id="edit-title" type="text" required autofocus>
+            <div class="dialog-actions">
+                <button type="button" id="cancel-edit">Annuler</button>
+                <button type="submit">Enregistrer</button>
+            </div>
+        </form>
+    </dialog>
     <script src="script.js"></script>
 </body>
 </html>

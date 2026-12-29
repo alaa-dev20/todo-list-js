@@ -68,7 +68,7 @@ body{
 #list-cont li{
     position: relative;
     background: #f5f5f5;
-    padding: 15px 45px 15px 15px;
+    padding: 15px 80px 15px 15px;
     margin-bottom: 12px;
     border-radius: 10px;
     font-size: 17px;
@@ -147,3 +147,21 @@ body{
     margin: 14px 0 10px;
     font-weight: bold;
 }
+
+#list-cont li .task-edit { right: 48px; }
+#list-cont li .task-edit:hover,
+#list-cont li .task-edit:focus-visible { background: #4f46b5; }
+
+#edit-task {
+    margin: auto;
+    width: min(390px, calc(100% - 32px));
+    border: 0;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+#edit-task::backdrop { background: rgb(20 18 40 / 65%); }
+#edit-form { display: grid; gap: 12px; }
+#edit-title { min-width: 0; padding: 9px; font-size: 1rem; }
+.dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.dialog-actions button { padding: 8px 10px; }

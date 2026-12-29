@@ -20,8 +20,16 @@ function renderTask(text, completed = false) {
     label.append(checkbox, title);
     item.appendChild(label);
 
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "task-edit";
+    edit.setAttribute("aria-label", "Modifier la tâche : " + text);
+    edit.textContent = "✎";
+    item.appendChild(edit);
+
     const remove = document.createElement("button");
     remove.type = "button";
+    remove.className = "task-delete";
     remove.setAttribute("aria-label", "Supprimer la tâche : " + text);
     remove.textContent = "\u00d7";
     item.appendChild(remove);
@@ -55,12 +63,43 @@ listcont.addEventListener("change", (event) => {
 listcont.addEventListener("click", (event) => {
     if (!event.target.matches("button")) return;
     const item = event.target.closest("li");
+    if (event.target.matches(".task-edit")) {
+        editing = item;
+        editInput.value = item.querySelector(".task-title").textContent;
+        editInput.setCustomValidity("");
+        editDialog.showModal();
+        editInput.select();
+        return;
+    }
     const adjacent = [...listcont.children].filter((row) => !row.hidden);
     const index = adjacent.indexOf(item);
     const next = adjacent[index + 1] ?? adjacent[index - 1];
     item.remove();
     saveTasks();
     (next?.querySelector('.task-label input') ?? list).focus();
+});
+
+const editDialog = document.getElementById("edit-task");
+const editInput = document.getElementById("edit-title");
+let editing = null;
+
+document.getElementById("cancel-edit").addEventListener("click", () => editDialog.close());
+editDialog.addEventListener("close", () => { editing = null; });
+editInput.addEventListener("input", () => editInput.setCustomValidity(""));
+document.getElementById("edit-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const next = editInput.value.trim();
+    if (!next) {
+        editInput.setCustomValidity("Saisissez au moins un caractère visible.");
+        editInput.reportValidity();
+        return;
+    }
+    if (!editing) return;
+    editing.querySelector(".task-title").textContent = next;
+    editing.querySelector(".task-edit").setAttribute("aria-label", "Modifier la tâche : " + next);
+    editing.querySelector(".task-delete").setAttribute("aria-label", "Supprimer la tâche : " + next);
+    saveTasks();
+    editDialog.close();
 });
 
 function updateList() {
