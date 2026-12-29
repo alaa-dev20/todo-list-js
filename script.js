@@ -59,6 +59,9 @@ listcont.addEventListener("click", (event) => {
 });
 
 function updateList() {
+    const rows = [...listcont.children];
+    const pending = rows.filter((row) => !row.classList.contains("checked")).length;
+    document.getElementById("task-count").textContent = `${pending} ${pending <= 1 ? "tâche à faire" : "tâches à faire"} sur ${rows.length}`;
     document.getElementById("empty-tasks").hidden = listcont.children.length !== 0;
 }
 
