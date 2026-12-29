@@ -81,8 +81,11 @@ body{
     background: #ececec;
 }
 
-#list-cont li.checked{
+#list-cont li.checked .task-title{
     text-decoration: line-through;
+}
+
+#list-cont li.checked{
     color: #888;
     background: #dcdcdc;
 }
@@ -116,4 +119,21 @@ body{
     .todolist {
         flex-direction: column;
     }
+}
+
+.task-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.task-label input {
+    flex: none;
+    accent-color: #4f46b5;
+}
+
+.task-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }

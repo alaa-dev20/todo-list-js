@@ -5,9 +5,18 @@ list.addEventListener("input", () => list.setCustomValidity(""));
 
 function renderTask(text, completed = false) {
     const item = document.createElement("li");
-    item.tabIndex = 0;
-    item.textContent = text;
     item.classList.toggle("checked", completed);
+
+    const label = document.createElement("label");
+    label.className = "task-label";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = completed;
+    const title = document.createElement("span");
+    title.className = "task-title";
+    title.textContent = text;
+    label.append(checkbox, title);
+    item.appendChild(label);
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -32,26 +41,21 @@ document.getElementById("task-form").addEventListener("submit", (event) => {
     list.focus();
 });
 
-listcont.addEventListener("click", (event) => {
-    if (event.target.tagName === "LI") {
-        event.target.classList.toggle("checked");
-    } else if (event.target.tagName === "BUTTON") {
-        event.target.parentElement.remove();
-    } else {
-        return;
-    }
+listcont.addEventListener("change", (event) => {
+    if (!event.target.matches('.task-label input[type="checkbox"]')) return;
+    event.target.closest("li").classList.toggle("checked", event.target.checked);
     saveTasks();
 });
 
-listcont.addEventListener("keydown", (event) => {
-    if (event.target.tagName !== "LI" || !["Enter", " "].includes(event.key)) return;
-    event.preventDefault();
-    event.target.click();
+listcont.addEventListener("click", (event) => {
+    if (!event.target.matches("button")) return;
+    event.target.closest("li").remove();
+    saveTasks();
 });
 
 function saveTasks() {
     const tasks = Array.from(listcont.children, (item) => ({
-        text: item.firstChild.textContent,
+        text: item.querySelector(".task-title").textContent,
         completed: item.classList.contains("checked"),
     }));
     const warning = document.getElementById("storage-warning");
